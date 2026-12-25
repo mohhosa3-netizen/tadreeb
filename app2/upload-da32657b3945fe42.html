@@ -1,0 +1,47 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* تنزيل PDF */
+.pdf-h{font-size:15px;margin:4px 0 8px}
+.pdf-chips{display:flex;flex-wrap:wrap;gap:6px}
+.pdf-sw{display:flex;align-items:center;gap:8px;padding:6px 0;font-size:15px}
+.pdf-sw input,.pdf-row input{width:20px;height:20px;accent-color:#3ee6e0;flex:0 0 20px}
+.pdf-list{max-height:52vh;overflow:auto;margin-top:10px;border-top:1px solid rgba(127,127,127,.2)}
+.pdf-row{display:flex;gap:10px;align-items:flex-start;padding:10px 2px;border-bottom:1px solid rgba(127,127,127,.15);font-size:14px;line-height:1.7;cursor:pointer}
+.pdf-bar{position:fixed;left:0;right:0;bottom:0;z-index:50;display:grid;grid-template-columns:1.4fr 1fr;gap:10px;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:rgba(10,12,14,.88);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-top:1px solid rgba(255,255,255,.1)}
+html:not([data-theme=dark]) .pdf-bar{background:rgba(255,255,255,.92);border-top-color:#dde5ec}
+.pdf-bar .btn{padding:14px 10px;font-size:16px}
+.btn.wa{background:#25d366!important;color:#fff!important;box-shadow:none}
+.pdf-ov{position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;padding:20px}
+.pdf-ov .card{max-width:360px;width:100%;text-align:center}
+.pdf-spin{width:38px;height:38px;border-radius:50%;border:4px solid rgba(62,230,224,.25);border-top-color:#3ee6e0;margin:4px auto 12px;animation:pdfSpin 1s linear infinite}
+@keyframes pdfSpin{to{transform:rotate(360deg)}}
+.pp-host{position:fixed;left:-10000px;top:0;width:794px;pointer-events:none}
+.pp-page{width:794px;height:1123px;box-sizing:border-box;padding:36px 38px 40px;background:#fff;color:#16222c;direction:rtl;font-family:"IBM Plex Sans Arabic","Segoe UI",Tahoma,sans-serif;font-size:15px;line-height:1.85;position:relative;overflow:hidden}
+.pp-page *{color:inherit}
+.pp-head{border-bottom:3px solid #0b8a8f;padding-bottom:12px;margin-bottom:14px}
+.pp-brand{font-size:12px;color:#0b8a8f!important;font-weight:700}
+.pp-head h1{font-size:26px;margin:2px 0;color:#0a3a43!important}
+.pp-sub{font-size:13px;color:#61758a!important}
+.pp-sec{font-size:18px;margin:6px 0 10px;padding:6px 12px;background:#e3f6f5;border-radius:10px;color:#08545c!important}
+.pp-sum{margin:0 0 8px}.pp-sum h3,.pp-sum h4{margin:6px 0}
+.pq{border:1px solid #dde5ec;border-radius:12px;padding:10px 14px;margin:0 0 12px;break-inside:avoid}
+.pq-q{font-weight:700;font-size:15.5px}
+.pq-n{display:inline-block;min-width:26px;height:26px;line-height:26px;text-align:center;border-radius:8px;background:#0b8a8f;color:#fff!important;font-size:13px;margin-inline-end:8px}
+.pq-o{margin:6px 0 0;padding-inline-start:34px;font-size:14.5px}
+.pq-a{margin-top:6px;padding:6px 10px;background:#e7f7ee;border-radius:8px;color:#0c5c34!important;font-weight:700;font-size:14.5px}
+.pq-e{margin-top:4px;font-size:13px;color:#5b6b7b!important}
+.pq-lines{height:70px;margin-top:6px;background:repeating-linear-gradient(transparent 0 27px,#cfd9e2 27px 28px)}
+.pp-foot{margin-top:16px;text-align:center;font-size:12px;color:#8b9aa8!important}
+.pp-num{position:absolute;bottom:14px;left:0;right:0;text-align:center;font-size:11px;color:#8b9aa8!important}
+.pp-host{left:0;position:static}</style></head><body style="margin:0;background:#333">
+<div id="out" style="color:#fff;padding:8px;font-family:sans-serif">loading</div><img id="img" style="width:100%;max-width:794px;background:#fff">
+<div class="pp-host" id="host" style="position:fixed;left:-10000px"><div class="pp-page" id="pg"><div class="pp-head"><div class="pp-brand">منصة تدريب</div><h1>الإحصاء</h1><div class="pp-sub">الفصل الأول · 3 سؤال · 25/12/2026</div></div>
+<h2 class="pp-sec">الأسئلة</h2>
+<div class="pq"><div class="pq-q"><span class="pq-n">1</span>ما التعريف الصحيح لعلم الإحصاء كما ورد في الكتاب؟</div><div class="pq-o"><div>أ) علم جمع البيانات وتنظيمها وتحليلها</div><div>ب) علم الأرقام فقط</div><div>ج) فرع من الرياضيات البحتة</div></div><div class="pq-a">✓ علم جمع البيانات وتنظيمها وتحليلها</div><div class="pq-e">لأن الإحصاء يشمل كل مراحل التعامل مع البيانات.</div></div>
+<div class="pq"><div class="pq-q"><span class="pq-n">2</span>المتوسط الحسابي يتأثر بالقيم المتطرفة.</div><div class="pq-o"><div>○ صح</div><div>○ خطأ</div></div><div class="pq-a">✓ صح</div></div>
+<div class="pq"><div class="pq-q"><span class="pq-n">3</span>اشرح الفرق بين العينة والمجتمع الإحصائي.</div><div class="pq-lines"></div></div>
+<div class="pp-foot">منصة تدريب · Mennatallah Darwish</div><div class="pp-num">1 / 1</div></div></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script>document.fonts.ready.then(function(){return html2canvas(document.getElementById('pg'),{scale:2,backgroundColor:'#fff'})}).then(function(cv){document.getElementById('img').src=cv.toDataURL('image/jpeg',0.9);var p=new jspdf.jsPDF({unit:'mm',format:'a4'});p.addImage(cv.toDataURL('image/jpeg',0.9),'JPEG',0,0,210,297);var b=p.output('blob');document.getElementById('out').textContent='OK pdf bytes '+b.size;}).catch(function(e){document.getElementById('out').textContent='ERR '+e});</script></body></html>
