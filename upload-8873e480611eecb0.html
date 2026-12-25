@@ -1,0 +1,72 @@
+<!DOCTYPE html><html dir="rtl"><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1"><title>bk test 2</title></head><body style="font:14px sans-serif"><style>
+#bkV{position:fixed;inset:0;z-index:9999;background:var(--bg,#0a0b0d);display:flex;flex-direction:column}
+#bkV .bh{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:calc(10px + env(safe-area-inset-top)) 14px 10px;border-bottom:1px solid var(--line,rgba(255,255,255,.1))}
+#bkV .bh b{font-size:15.5px}#bkV .bx{font-size:15px;padding:6px 14px;border-radius:12px;background:var(--k16,rgba(255,255,255,.07))}
+#bkV .bp{flex:1;overflow:auto;-webkit-overflow-scrolling:touch;padding:10px 8px 40px;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+#bkV canvas,#bkV img{display:block;width:100%;max-width:900px;margin:0 auto 10px;background:#fff;border-radius:6px;pointer-events:none;-webkit-user-drag:none}
+#bkV .bm{text-align:center;color:var(--muted,#9aa5ab);padding:30px 10px;font-size:15px}
+</style>
+<script>
+(function(){
+  var SRC=[['https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js','https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js'],
+           ['https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js','https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.worker.min.js']];
+  var loading=null, cur=0;
+  function loadOne(k){ return new Promise(function(ok,no){ var s=document.createElement('script'); s.src=SRC[k][0];
+    s.onload=function(){ try{ window.pdfjsLib.GlobalWorkerOptions.workerSrc=SRC[k][1]; ok(window.pdfjsLib);}catch(e){no(e);} };
+    s.onerror=function(){ s.remove(); no(new Error('lib')); }; document.head.appendChild(s); }); }
+  function lib(){ if(window.pdfjsLib) return Promise.resolve(window.pdfjsLib); if(loading) return loading;
+    loading=loadOne(0).catch(function(){ return loadOne(1); }).catch(function(e){ loading=null; e.code='lib'; throw e; });
+    return loading; }
+  function getBytes(href,onp){
+    return fetch(href,{credentials:'same-origin'}).then(function(r){
+      if(!r.ok){ var e=new Error('net'); e.code='net '+r.status; throw e; }
+      var tot=+r.headers.get('content-length')||0;
+      if(!r.body||!r.body.getReader||!tot) return r.arrayBuffer().then(function(b){ return new Uint8Array(b); });
+      var rd=r.body.getReader(), parts=[], got=0;
+      return (function pump(){ return rd.read().then(function(x){ if(x.done){ var u=new Uint8Array(got),o=0; parts.forEach(function(p){u.set(p,o);o+=p.length;}); return u; }
+        parts.push(x.value); got+=x.value.length; onp(Math.min(99,Math.round(got*100/tot))); return pump(); }); })();
+    }, function(e){ e.code='net'; throw e; });
+  }
+  function esc(t){ return String(t||'').replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }
+  function close(){ cur++; var v=document.getElementById('bkV'); if(v){ v.querySelectorAll('img').forEach(function(i){ try{URL.revokeObjectURL(i.src);}catch(e){} }); v.remove(); } document.documentElement.style.overflow=''; }
+  function open(href,name){
+    close(); var my=++cur;
+    var v=document.createElement('div'); v.id='bkV';
+    v.innerHTML='<div class="bh"><b>'+esc(name)+'</b><button type="button" class="bx">إغلاق ✕</button></div><div class="bp"><div class="bm">جاري فتح الكتاب…</div></div>';
+    document.body.appendChild(v); document.documentElement.style.overflow='hidden';
+    v.querySelector('.bx').onclick=close;
+    v.addEventListener('contextmenu',function(e){ e.preventDefault(); });
+    var box=v.querySelector('.bp'), msg=box.querySelector('.bm');
+    Promise.all([lib(), getBytes(href,function(p){ if(my===cur) msg.textContent='جاري تحميل الكتاب… '+p+'%'; })]).then(function(r){
+      if(my!==cur) return; msg.textContent='جاري تجهيز الصفحات…';
+      return r[0].getDocument({data:r[1],disableRange:true,disableStream:true,disableAutoFetch:true}).promise.catch(function(e){ e.code=e.code||('pdf '+(e&&e.name||'')); throw e; });
+    }).then(function(doc){
+      if(!doc||my!==cur) return; msg.remove();
+      var n=doc.numPages, next=1, busy=false, dpr=Math.min(window.devicePixelRatio||1,2);
+      function near(){ return box.scrollHeight-box.scrollTop-box.clientHeight<box.clientHeight*2+1; }
+      function more(){ if(busy||next>n||my!==cur) return; busy=true; var i=next++;
+        doc.getPage(i).then(function(pg){ if(my!==cur) return;
+          var w=Math.min(box.clientWidth-16,900)||340, vp0=pg.getViewport({scale:1}), sc=w/vp0.width, vp=pg.getViewport({scale:sc*dpr});
+          var c=document.createElement('canvas'); c.width=Math.floor(vp.width); c.height=Math.floor(vp.height);
+          var im=document.createElement('img'); im.alt=''; im.style.aspectRatio=c.width+'/'+c.height; box.appendChild(im);
+          return pg.render({canvasContext:c.getContext('2d'),viewport:vp}).promise.then(function(){
+            return new Promise(function(ok){ if(c.toBlob){ c.toBlob(function(bl){ if(bl&&my===cur){ im.src=URL.createObjectURL(bl); } else if(my===cur){ im.src=c.toDataURL('image/jpeg',.85); } c.width=c.height=0; ok(); },'image/jpeg',.85); } else { im.src=c.toDataURL('image/jpeg',.85); c.width=c.height=0; ok(); } });
+          });
+        }).then(function(){ busy=false; if(near()) more(); }).catch(function(){ busy=false; if(near()) more(); });
+      }
+      box.addEventListener('scroll',function(){ if(near()) more(); });
+      more();
+    }).catch(function(e){ if(my===cur){ msg.innerHTML='الكتاب ده مش متاح دلوقتي. اقفل وجرّب تاني.<br><small style="opacity:.6">('+esc(e&&e.code||'err')+')</small>'; } });
+  }
+  window.tdbOpenBook=open;
+  document.addEventListener('click',function(e){ var b=e.target.closest&&e.target.closest('.bkOpen'); if(!b) return; e.preventDefault(); open(b.getAttribute('data-bk'), b.getAttribute('data-bkn')); });
+  window.addEventListener('hashchange',close);
+  document.addEventListener('keydown',function(e){ var k=(e.key||'').toLowerCase(); if((e.ctrlKey||e.metaKey)&&(k==='p'||k==='s')){ e.preventDefault(); } if(k==='escape') close(); });
+})();
+</script>
+<div id="r">ctl: <span id="c"></span></div>
+<script>
+document.getElementById('c').textContent=(navigator.serviceWorker&&navigator.serviceWorker.controller)?navigator.serviceWorker.controller.scriptURL:'none';
+setTimeout(function(){ tdbOpenBook('media/upload-da9d23046d46745e.pdf','TEST BOOK'); },300);
+setInterval(function(){ var v=document.getElementById('bkV'); var n=v?[].filter.call(v.querySelectorAll('img'),function(i){return i.src&&i.complete&&i.naturalWidth>0;}).length:-1; var m=v&&v.querySelector('.bm'); document.title='imgs='+n+' msg='+(m?m.textContent:''); },500);
+</script></body></html>
